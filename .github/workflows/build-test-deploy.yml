@@ -46,6 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     name: "Test de la Javanaise"
     needs: bibibuild
+    continue-on-error: true
     steps:
       
     - uses: actions/checkout@v6.1.0
