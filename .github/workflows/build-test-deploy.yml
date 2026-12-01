@@ -31,7 +31,7 @@ jobs:
         key: ${{runner.os}}-maven-${{hashfiles('**/pom.xml**')}}
         
     - name: Build
-      run: mvn clean package -DSkipTests ${MAVEN_OPTS}
+      run: mvn clean package -Dmaven.test.skip=true ${MAVEN_OPTS}
       
     - name: Upload Maven build artifact
       uses: actions/upload-artifact@v5.0.0
