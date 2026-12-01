@@ -12,9 +12,9 @@ env:
   MAVEN_OPTS: "-Dmaven.repo.local=${{github.workspace}}/.m2/repository"
   
 jobs:
-  release:
+  bibibuild:
     runs-on: ubuntu-latest
-    name: "Préparation JDK"
+    name: "Build de la Javanaise"
     steps:
       
     - uses: actions/checkout@v6.1.0
@@ -37,3 +37,24 @@ jobs:
       with:
         name: artifact
         path: ./target/helloworld.jar
+        
+  test:
+    runs-on: ubuntu-latest
+    name: "Test de la Javanaise"
+    steps:
+      
+    - uses: actions/checkout@v6.1.0
+    - name: Set up JDK 17
+      uses: actions/setup-java@v6.2.0
+      with:
+        java-version: '17'
+        distribution: "temurin"
+        
+    - name: Cache Dependances
+      uses: actions/cache@main
+      with:
+        path: "${{github.workspace}}/.m2/repository"
+        key: ${{runner.os}}-maven-${{hashfiles('**/pom.xml**')}}
+        
+    - name: Build
+      run: mvn test ${MAVEN_OPTS}
