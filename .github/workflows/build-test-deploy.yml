@@ -63,3 +63,13 @@ jobs:
         
     - name: Build
       run: mvn test ${MAVEN_OPTS}
+      
+  balance-la-gomme:
+    runs-on: ubuntu-latest
+    name: "Déploiement"
+    needs: test
+    steps:
+      - name: Download a Build Artifact
+        uses: actions/download-artifact@main
+        with:
+         name: helloworld-${{ env.DEPLOY_ENV }}-${{ env.PROJECT_VERSION }}
